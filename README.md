@@ -16,6 +16,12 @@ Attract Mode is a browser-game discovery platform at [attractmode.io](https://at
 
 Start with the [developer onboarding guide](docs/developer-onboarding.md) to list a game, request account integration or arrange a managed playtest. It includes the complete requirements, review statuses and an email path for developers whose agents cannot use the interactive workspace. Listing does not require installing this kit.
 
+## Will my Three.js game run outside a browser?
+
+Try the [free Three.js compatibility checker](https://attractmode.io/docs/threejs-compatibility-checker) with this kit’s [worked example](docs/threejs.md#check-the-scenes-browser-dependencies). The files stay on your device. The example shows why checking the package list alone misses the controls, save data and account requests.
+
+For a Windows package, follow the [executable guide](https://attractmode.io/docs/threejs-windows-executable). For a port without Chromium, see [how False Start tested a pass on desktop](https://attractmode.io/docs/false-start-conversion). [Attract Native](https://attractmode.io/developers/attract-native) is a separate private preview. This account kit does not build console games.
+
 ## Play the demo in three commands
 
 Install [Node.js 24 LTS](https://nodejs.org/), then:

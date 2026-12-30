@@ -39,3 +39,18 @@ First run the offline kit to understand the flow. For a separately hosted static
 Automated tests cover the shared panel's guest, connected, offline, failed-request and teardown states, plus the backend's signed mock sign-in flow. The included scene is an integration example, not a replacement for testing your renderer, pointer-lock controls or a real registered client. HTTP tests verify its dependency paths; WebGL rendering needs a real-browser check. Run those checks in your own game before release.
 
 The included scene uses a fixed `/examples/threejs` return path for login/logout. The server stores that allowlisted path with the sign-in transaction; it never follows arbitrary return URLs. Its practice-hit count is kept only in sessionStorage for this tab, including across sign-in navigation. This is local demo state, not account progression or cloud save. For another game route, configure a trusted server allowlist and matching frontend action; never accept unrestricted URLs.
+
+## Check the scene’s browser dependencies
+
+Open the [Three.js compatibility checker](https://attractmode.io/docs/threejs-compatibility-checker). Try these selections in order. Each run replaces the previous results. Use the [kit source at 7b38cb4](https://github.com/AttractMode-io/browser-game-kit/tree/7b38cb4977eccba73b644adf295f702c2ab8c129) to reproduce the December 30, 2026 check.
+
+| Files selected together | What the checker picked up |
+| --- | --- |
+| `package.json` | Three.js detected, zero categories flagged |
+| Above plus `examples/threejs.mjs` | Four categories from `WebGLRenderer`, `document`, `pointerdown` and `sessionStorage` |
+| Both plus `integrations/threejs.mjs` | Same four. This adapter delegates the account panel to another file. |
+| All three plus `integrations/account-ui.mjs` | Five categories. The panel adds a network call via `fetch`. |
+
+Run the original kit scene in the offline demo. Score a hit, reload the tab and check the counter. Then decide what a new desktop session should restore. Keep the hit counter independent of the input device and give it a place to save before you move the renderer.
+
+The checker reads selected text only. It does not follow imports, run the scene or prove that a build works. Include the modules that do the actual work. For the next step, [compare a browser wrapper with a native port](https://attractmode.io/docs/attract-native-vs-electron).
